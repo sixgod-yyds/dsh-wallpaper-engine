@@ -109,13 +109,15 @@ DSH 窗口右下角会出现一个浮动画笔按钮,点击即可打开壁纸选
 
 ### 界面预览
 
+> 图片经 jsDelivr CDN 加载,国内网络也能正常显示。若图挂了,可访问仓库 [`assets/`](assets/) 目录查看原图。
+
 <p align="center">
-  <img src="assets/panel.png" alt="壁纸选择面板" width="720" />
+  <img src="https://cdn.jsdelivr.net/gh/sixgod-yyds/dsh-wallpaper-engine@main/assets/panel.png" alt="壁纸选择面板" width="720" />
 </p>
 <p align="center"><sub>壁纸选择面板</sub></p>
 
 <p align="center">
-  <img src="assets/skin.png" alt="应用壁纸皮肤后的 DSH 界面" width="720" />
+  <img src="https://cdn.jsdelivr.net/gh/sixgod-yyds/dsh-wallpaper-engine@main/assets/skin.png" alt="应用壁纸皮肤后的 DSH 界面" width="720" />
 </p>
 <p align="center"><sub>应用壁纸皮肤后的 DSH 界面</sub></p>
 
