@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Wallpaper skins</title>
+	<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+	<header class="top">
+		<h1>Wallpaper skins</h1>
+		<p id="status" class="status">Scanning…</p>
+	</header>
+
+	<section class="controls">
+		<div class="row">
+			<label class="switch">
+				<input type="checkbox" id="enabled">
+				<span>Apply skin</span>
+			</label>
+			<button id="reset" class="ghost" type="button">Reset</button>
+		</div>
+		<div class="row tint-row">
+			<label for="tint">Tint</label>
+			<input type="range" id="tint" min="0" max="100" step="1">
+			<span id="tintValue" class="tint-value">60</span>
+		</div>
+		<div class="row search-row">
+			<input type="search" id="search" placeholder="Search wallpapers…" autocomplete="off">
+			<select id="type">
+				<option value="all">All</option>
+				<option value="scene">Scene</option>
+				<option value="video">Video</option>
+				<option value="web">Web</option>
+			</select>
+		</div>
+	</section>
+
+	<main id="grid" class="grid" aria-live="polite"></main>
+
+	<footer id="footer" class="footer"></footer>
+
+	<script src="./app.js"></script>
+</body>
+</html>
