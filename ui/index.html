@@ -1,37 +1,54 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Wallpaper skins</title>
+	<title>壁纸皮肤</title>
 	<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 	<header class="top">
-		<h1>Wallpaper skins</h1>
-		<p id="status" class="status">Scanning…</p>
+		<h1>壁纸皮肤</h1>
+		<p id="status" class="status">正在扫描…</p>
 	</header>
 
 	<section class="controls">
 		<div class="row">
 			<label class="switch">
 				<input type="checkbox" id="enabled">
-				<span>Apply skin</span>
+				<span>应用皮肤</span>
 			</label>
-			<button id="reset" class="ghost" type="button">Reset</button>
+			<label class="switch">
+				<input type="checkbox" id="backdrop">
+				<span>壁纸背景</span>
+			</label>
+			<button id="reset" class="ghost" type="button">重置</button>
 		</div>
 		<div class="row tint-row">
-			<label for="tint">Tint</label>
+			<label for="tint">亮度</label>
 			<input type="range" id="tint" min="0" max="100" step="1">
 			<span id="tintValue" class="tint-value">60</span>
 		</div>
+		<div class="row ui-row">
+			<label for="textColor" class="darken-label">文字色</label>
+			<input type="color" id="textColor" value="#4a9eff" title="工作栏/会话/图标文字颜色">
+			<label for="textDepth">深度</label>
+			<input type="range" id="textDepth" min="0" max="100" step="1">
+			<span id="textDepthValue" class="tint-value">40</span>
+		</div>
 		<div class="row search-row">
-			<input type="search" id="search" placeholder="Search wallpapers…" autocomplete="off">
+			<input type="search" id="search" placeholder="搜索壁纸…" autocomplete="off">
+			<select id="cr" title="年龄分级">
+				<option value="all">全部分级</option>
+				<option value="everyone">全年龄</option>
+				<option value="questionable">有争议</option>
+				<option value="mature">成人</option>
+			</select>
 			<select id="type">
-				<option value="all">All</option>
-				<option value="scene">Scene</option>
-				<option value="video">Video</option>
-				<option value="web">Web</option>
+				<option value="all">全部</option>
+				<option value="scene">场景</option>
+				<option value="video">视频</option>
+				<option value="web">网页</option>
 			</select>
 		</div>
 	</section>

@@ -4,3 +4,10 @@ node_modules/
 dist/
 coverage/
 *.tgz
+
+# Local debug / investigation scratch (not shipped)
+scratch-preview-server.mjs
+scripts/inspect-pkg.mjs
+scripts/read-pkg.mjs
+scripts/scan-pkgs.mjs
+scripts/diag-fengling.mjs

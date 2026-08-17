@@ -6,6 +6,11 @@
 	box-sizing: border-box;
 }
 
+html,
+body {
+	height: 100%;
+}
+
 body {
 	margin: 0;
 	font-family: system-ui, "Segoe UI", sans-serif;
@@ -13,7 +18,7 @@ body {
 	color: #f2f3f5;
 	font-size: 14px;
 	line-height: 1.5;
-	height: 100vh;
+	height: 100%;
 	display: flex;
 	flex-direction: column;
 }
@@ -87,6 +92,33 @@ body {
 	accent-color: #3373e6;
 }
 
+.ui-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.ui-row label {
+	color: #c7cbd4;
+	min-width: 34px;
+	font-size: 13px;
+}
+
+.ui-row input[type="color"] {
+	width: 34px;
+	height: 26px;
+	padding: 0;
+	border: 1px solid #ffffff2e;
+	border-radius: 6px;
+	background: none;
+	cursor: pointer;
+}
+
+.ui-row input[type="range"] {
+	flex: 1;
+	accent-color: #3373e6;
+}
+
 .tint-value {
 	min-width: 30px;
 	text-align: right;
@@ -119,14 +151,16 @@ body {
 .grid {
 	flex: 1;
 	overflow-y: auto;
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+	display: flex;
+	flex-wrap: wrap;
+	align-content: flex-start;
 	gap: 10px;
 	padding: 12px 18px;
-	align-content: start;
 }
 
 .card {
+	flex: 1 1 140px;
+	min-width: 0;
 	border: 1px solid #ffffff1a;
 	border-radius: 10px;
 	overflow: hidden;
@@ -146,12 +180,24 @@ body {
 	box-shadow: 0 0 0 1px #3373e6;
 }
 
-.card img {
+.thumb {
+	position: relative;
 	width: 100%;
-	aspect-ratio: 16 / 9;
+	/* 16:9 aspect box. The img fills it absolutely; this padding-driven height
+	   is what grid row sizing can resolve — a bare width:100% + aspect-ratio
+	   img contributes ~0 to intrinsic sizing, collapsing the card to ~1px. */
+	padding-top: 56.25%;
+	background: #0b0d12;
+}
+
+.card img {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
 	object-fit: cover;
 	display: block;
-	background: #0b0d12;
 }
 
 .card .title {
@@ -161,6 +207,29 @@ body {
 	overflow: hidden;
 	text-overflow: ellipsis;
 	color: #d7dbe2;
+}
+
+.card.broken img {
+	display: none;
+}
+
+.card.broken {
+	background:
+		repeating-linear-gradient(45deg, #151922 0 10px, #12151d 10px 20px);
+}
+
+.card.broken::after {
+	content: "无预览";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #6b7280;
+	font-size: 11px;
 }
 
 .card .type {
@@ -174,6 +243,29 @@ body {
 	font-size: 10px;
 	text-transform: uppercase;
 	letter-spacing: 0.4px;
+}
+
+.card .cr {
+	position: absolute;
+	top: 6px;
+	right: 48px;
+	border-radius: 6px;
+	padding: 1px 7px;
+	font-size: 10px;
+	letter-spacing: 0.3px;
+	background: #0009;
+}
+
+.card .cr-everyone {
+	color: #6fce93;
+}
+
+.card .cr-questionable {
+	color: #e8b65a;
+}
+
+.card .cr-mature {
+	color: #ef6f6f;
 }
 
 .card .check {
@@ -196,7 +288,7 @@ body {
 }
 
 .empty {
-	grid-column: 1 / -1;
+	width: 100%;
 	text-align: center;
 	color: #9aa0ad;
 	padding: 48px 0;

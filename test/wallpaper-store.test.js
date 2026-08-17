@@ -58,6 +58,18 @@ test("readProjectMeta normalises a valid project", () => {
 	}
 });
 
+test("readProjectMeta normalises WE's inconsistent type casing", () => {
+	const root = mkdtempSync(join(tmpdir(), "dswe-repo-"));
+	mkdirSync(join(root, "SceneX"), { recursive: true });
+	writeFileSync(join(root, "SceneX", "project.json"), JSON.stringify({ title: "Fengling", type: "Scene" }), "utf8");
+	try {
+		const meta = readProjectMeta(join(root, "SceneX"));
+		assert.equal(meta.type, "scene");
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
+});
+
 test("readProjectMeta returns null for malformed projects", () => {
 	const root = makeRepo();
 	try {
