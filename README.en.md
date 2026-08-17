@@ -107,6 +107,18 @@ A floating brush button appears bottom-right of the DSH window. Click it to open
 
 The selected wallpaper and its options are also editable from DSH **Settings**, under the `dsh-wallpaper-engine` section.
 
+### Screenshots
+
+<p align="center">
+  <img src="assets/panel.png" alt="Wallpaper picker panel" width="720" />
+</p>
+<p align="center"><sub>Wallpaper picker panel</sub></p>
+
+<p align="center">
+  <img src="assets/skin.png" alt="DSH interface after applying a wallpaper skin" width="720" />
+</p>
+<p align="center"><sub>DSH interface after applying a wallpaper skin</sub></p>
+
 ---
 
 ## Configuration
