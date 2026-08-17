@@ -15,7 +15,7 @@
     "lib",
     "ui",
     "README.md",
-    "README.zh.md",
+    "README.en.md",
     "LICENSE"
   ],
   "engines": {
